@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samsung Galaxy S4 - Skir Skir Skir</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+body{
+    background: #111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    background-image: 
+        radial-gradient(circle at center, #1a1a1a 0%, #000 80%);
+}
+
+.phone{
+    width: 380px;
+    height: 680px;
+    background: linear-gradient(to bottom, #1e2a44, #0a1324);
+    color:white;
+    position:relative;
+    overflow:hidden;
+    border-radius: 48px;
+    box-shadow: 
+        0 0 60px rgba(0,0,0,0.9),
+        inset 0 0 30px rgba(255,255,255,0.08),
+        0 20px 40px rgba(0,0,0,0.6);
+    border: 12px solid #111;
+}
+
+/* S4 Bezel Details */
+.phone::before{
+    content:'';
+    position:absolute;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:120px;
+    height:22px;
+    background:#0a0a0a;
+    border-radius:20px;
+    z-index:10;
+}
+
+/* Camera & Sensor */
+.phone::after{
+    content:'';
+    position:absolute;
+    top:18px;
+    left:calc(50% - 80px);
+    width:12px;
+    height:12px;
+    background:#222;
+    border-radius:50%;
+    z-index:11;
+}
+
+.status{
+    height:28px;
+    padding:0 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    font-weight:500;
+    position:relative;
+    z-index:5;
+    background:rgba(0,0,0,0.4);
+}
+
+.status span{
+    display:flex;
+    align-items:center;
+    gap:4px;
+}
+
+.incoming{
+    text-align:center;
+    padding-top:40px;
+    position:relative;
+    height:calc(100% - 28px);
+}
+
+.calltype{
+    font-size:17px;
+    opacity:0.85;
+    letter-spacing:1px;
+}
+
+.name{
+    margin-top:18px;
+    font-size:38px;
+    font-weight:400;
+    letter-spacing:-1px;
+}
+
+.number{
+    margin-top:8px;
+    font-size:18px;
+    opacity:0.75;
+}
+
+.avatar{
+    width:148px;
+    height:148px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    margin:45px auto 30px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    box-shadow:0 0 0 8px rgba(255,255,255,0.1);
+    animation:pulse 2.2s infinite ease-in-out;
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.07);}
+}
+
+.sliderBox{
+    position:absolute;
+    bottom:70px;
+    left:50%;
+    transform:translateX(-50%);
+    width:300px;
+    height:78px;
+    background:rgba(255,255,255,0.12);
+    border-radius:9999px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.5);
+}
+
+.answer{
+    width:78px;
+    height:78px;
+    background:linear-gradient(#4ade80, #22c55e);
+    border-radius:50%;
+    position:absolute;
+    left:0;
+    top:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:42px;
+    box-shadow:0 4px 15px rgba(74,222,128,0.6);
+    transition:transform 0.1s;
+    cursor:grab;
+    user-select:none;
+}
+
+.answer:active{
+    transform:scale(0.92);
+}
+
+.slideText{
+    position:absolute;
+    bottom:18px;
+    width:100%;
+    text-align:center;
+    font-size:16px;
+    opacity:0.85;
+    pointer-events:none;
+    font-weight:500;
+}
+
+.reject{
+    position:absolute;
+    bottom:70px;
+    right:30px;
+    width:58px;
+    height:58px;
+    background:#ef4444;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:32px;
+    box-shadow:0 4px 15px rgba(239,68,68,0.5);
+    cursor:pointer;
+}
+
+.connected{
+    display:none;
+    text-align:center;
+    padding-top:80px;
+    height:100%;
+}
+
+.timer{
+    font-size:58px;
+    font-weight:300;
+    margin:30px 0 60px;
+    letter-spacing:2px;
+}
+
+.call-options{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    margin-top:40px;
+}
+
+.option{
+    text-align:center;
+    cursor:pointer;
+}
+
+.option i{
+    font-size:32px;
+    display:block;
+    margin-bottom:8px;
+}
+
+.endBtn{
+    position:absolute;
+    bottom:60px;
+    left:50%;
+    transform:translateX(-50%);
+    width:72px;
+    height:72px;
+    border:none;
+    border-radius:50%;
+    background:#ef4444;
+    color:white;
+    font-size:38px;
+    box-shadow:0 6px 20px rgba(239,68,68,0.7);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* Start Screen */
+.start{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+    gap:20px;
+}
+
+.start h1{
+    font-size:28px;
+    color:#0ea5e9;
+    text-shadow:0 0 20px #0ea5e9;
+}
+
+.start button{
+    padding:16px 48px;
+    font-size:20px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(#38bdf8, #0ea5e9);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 8px 25px rgba(14,165,233,0.4);
+}
+
+/* Misc */
+#clock{
+    font-weight:500;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone">
+
+    <!-- Start Screen -->
+    <div class="start" id="startScreen">
+        <h1>Samsung Galaxy S4</h1>
+        <button onclick="startCall()">Receive Call</button>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status">
+        <span id="clock">3:33</span>
+        <span>📶 5G &nbsp; 🔋100%</span>
+    </div>
+
+    <!-- Incoming Call -->
+    <div id="incoming" class="incoming">
+        <div class="calltype">INCOMING CALL</div>
+        <div class="name">Skir Skir Skir</div>
+        <div class="number">Unknown Caller</div>
+        
+        <div class="avatar">
+            <img src="skirface.png" alt="Skir Skir Skir">
+        </div>
+
+        <div class="sliderBox" id="sliderContainer">
+            <div class="answer" id="answer">📞</div>
+        </div>
+        <div class="slideText">Slide to answer →</div>
+
+        <!-- Reject button -->
+        <div class="reject" onclick="rejectCall()">
+            ✕
+        </div>
+    </div>
+
+    <!-- Connected Call -->
+    <div id="connected" class="connected">
+        <h2 style="font-size:28px; margin-bottom:10px;">Skir Skir Skir</h2>
+        <div class="timer" id="timer">00:00</div>
+
+        <div class="call-options">
+            <div class="option" onclick="toggleMute()">
+                <i>🔇</i>
+                <div>Mute</div>
+            </div>
+            <div class="option" onclick="toggleSpeaker()">
+                <i>📢</i>
+                <div>Speaker</div>
+            </div>
+            <div class="option" onclick="showKeypad()">
+                <i>⌨️</i>
+                <div>Keypad</div>
+            </div>
+        </div>
+
+        <button class="endBtn" onclick="endCall()">
+            ✕
+        </button>
+    </div>
+
+    <!-- Audio -->
+    <audio id="ringtone" loop>
+        <source src="over_the_horizon_s4.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="callAudio" loop>
+        <source src="Skir_Skir_Skir.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<script>
+const ringtone = document.getElementById("ringtone");
+const callAudio = document.getElementById("callAudio");
+const answerBtn = document.getElementById("answer");
+const sliderContainer = document.getElementById("sliderContainer");
+
+let dragging = false;
+let startX = 0;
+let seconds = 0;
+let timerInterval;
+let isMuted = false;
+let isSpeaker = false;
+
+// Clock
+function updateClock() {
+    const now = new Date();
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    document.getElementById("clock").textContent = 
+        `${hours}:${minutes.toString().padStart(2, '0')}`;
+}
+setInterval(updateClock, 10000);
+updateClock();
+
+// Drag to answer
+function startDrag(e) {
+    dragging = true;
+    startX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+    answerBtn.style.transition = 'none';
+}
+
+function drag(e) {
+    if (!dragging) return;
+
+    const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+    let x = clientX - startX;
+    if (x < 0) x = 0;
+    if (x > 220) x = 220;
+
+    answerBtn.style.left = x + "px";
+
+    if (x >= 190) {
+        connectCall();
+    }
+}
+
+function stopDrag() {
+    if (!dragging) return;
+    dragging = false;
+    
+    // Reset if not accepted
+    if (parseFloat(answerBtn.style.left) < 190) {
+        answerBtn.style.transition = 'left 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+        answerBtn.style.left = '0px';
+    }
+}
+
+answerBtn.addEventListener("mousedown", startDrag);
+document.addEventListener("mousemove", drag);
+document.addEventListener("mouseup", stopDrag);
+
+answerBtn.addEventListener("touchstart", startDrag, {passive: true});
+document.addEventListener("touchmove", drag, {passive: true});
+document.addEventListener("touchend", stopDrag);
+
+// Start call
+function startCall() {
+    document.getElementById("startScreen").style.display = "none";
+    ringtone.play().catch(() => {});
+}
+
+// Accept call
+function connectCall() {
+    dragging = false;
+    ringtone.pause();
+    ringtone.currentTime = 0;
+
+    document.getElementById("incoming").style.display = "none";
+    document.getElementById("connected").style.display = "block";
+
+    callAudio.play().catch(() => {});
+
+    seconds = 0;
+    timerInterval = setInterval(() => {
+        seconds++;
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        document.getElementById("timer").textContent = 
+            `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }, 1000);
+}
+
+// Reject call
+function rejectCall() {
+    ringtone.pause();
+    ringtone.currentTime = 0;
+    
+    const incoming = document.getElementById("incoming");
+    incoming.style.transition = "opacity 0.4s";
+    incoming.style.opacity = "0";
+    
+    setTimeout(() => {
+        incoming.style.display = "none";
+        document.getElementById("startScreen").style.display = "flex";
+        incoming.style.opacity = "1";
+    }, 500);
+}
+
+// End call
+function endCall() {
+    clearInterval(timerInterval);
+    callAudio.pause();
+    callAudio.currentTime = 0;
+
+    const connected = document.getElementById("connected");
+    connected.innerHTML = `
+        <h2 style="font-size:32px; margin-top:180px;">Call Ended</h2>
+        <p style="margin-top:20px; opacity:0.7;">Skir Skir Skir</p>
+    `;
+    
+    setTimeout(() => {
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("connected").style.display = "none";
+        document.getElementById("incoming").style.display = "block";
+    }, 2200);
+}
+
+// Extra call functions
+function toggleMute() {
+    isMuted = !isMuted;
+    alert(isMuted ? "🔇 Muted (not implemented)" : "🔊 Unmuted (not implemented)");
+}
+
+function toggleSpeaker() {
+    isSpeaker = !isSpeaker;
+    alert(isSpeaker ? "Speaker On (not implemented)" : "Speaker Off (not implemented)");
+}
+
+function showKeypad() {
+    alert("⌨️ Keypad (not implemented)");
+}
+
+// Bonus: Press volume buttons simulation
+document.addEventListener('keydown', (e) => {
+    if (e.key === "r" || e.key === "R") {
+        ringtone.volume = Math.min(1, ringtone.volume + 0.2);
+    }
+});
+</script>
+
+</body>
+</html>
